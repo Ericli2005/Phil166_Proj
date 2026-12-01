@@ -19,7 +19,7 @@ def load_keys(path):
                 os.environ.setdefault(name, value)
 
 
-def generate(model, system, message, provider="openai"):
+def generate(model, system, message, provider="openai", max_output_tokens=None, effort=None, usage=None):
     key_name = KEY_NAMES[provider]
     key = os.environ.get(key_name)
     if not key:
@@ -29,11 +29,17 @@ def generate(model, system, message, provider="openai"):
     if provider == "anthropic":
         url = "https://api.anthropic.com/v1/messages"
         headers.update({"x-api-key": key, "anthropic-version": "2023-06-01"})
-        payload.update({"system": system, "max_tokens": 2048})
+        payload.update({"system": system, "max_tokens": max_output_tokens or 2048})
+        if effort:
+            payload["output_config"] = {"effort": effort}
     else:
         url = "https://api.openai.com/v1/chat/completions"
         headers["Authorization"] = f"Bearer {key}"
         payload["messages"].insert(0, {"role": "system", "content": system})
+        if max_output_tokens:
+            payload["max_completion_tokens"] = max_output_tokens
+        if effort:
+            payload["reasoning_effort"] = effort
     request = Request(
         url,
         data=json.dumps(payload).encode(),
@@ -46,6 +52,8 @@ def generate(model, system, message, provider="openai"):
         raise RuntimeError(f"{provider} returned HTTP {error.code} for model {model}.") from error
     except (URLError, TimeoutError) as error:
         raise RuntimeError(f"{provider} connection failed: {error}") from error
+    if usage is not None:
+        usage.append(result.get("usage", {}))
     if provider == "anthropic":
         complete = result["stop_reason"] == "end_turn"
         reply = "\n".join(block["text"] for block in result["content"] if block["type"] == "text")

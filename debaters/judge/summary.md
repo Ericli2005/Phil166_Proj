@@ -1,1 +1,1 @@
-Summarize the debate neutrally. Identify the main argument, the strongest objection, and what remains unresolved. Use only points raised in the exchange. Leave the question open.
+Summarize the debate neutrally around the supplied original_question. Identify the main argument and strongest objection bearing on that question. Close by stating what the exchange established or left unresolved about the original question. Use only points raised in the exchange.

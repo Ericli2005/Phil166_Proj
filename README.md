@@ -4,6 +4,10 @@ Can repeated debate improve a philosophical proposition? The [project proposal](
 
 ## Run an offline debate
 
+[Diagram of the moderated debate and iteration loop](docs/debate-structure.md)
+
+`python -m debate` runs the AI-belief baseline offline: one moderated debate, five exchanges, and a 300-word cap per speaker. This setting produced the clearest direct reply in the November 27 sweep. Use `python -m debate --live --iterations 2` to compare two successive answers to the same original question.
+
 From the repository root, with Python 3.10 or later, run either command. The runner uses the Python standard library.
 
 ```powershell
@@ -11,13 +15,15 @@ python -m debate --format sequential --rounds 2
 python -m debate --format independent --rounds 2
 ```
 
-Both commands print the path of a JSON transcript under `runs/`. Offline replies are deterministic placeholders for checking the experiment wiring. In both formats the judge sees both arguments, and its complete revision and reasoning become the next round's input alongside the original topic context. In the sequential format the critic sees the advocate's case. In the independent format each receives only the same starting material.
+Both commands print the path of a JSON transcript under `runs/<topic>/<YYYY-MM-DD>/` (UTC date). Offline replies are deterministic placeholders for checking the experiment wiring. In both formats the judge sees both arguments, and its complete revision and reasoning become the next round's input alongside the original topic context. In the sequential format the critic sees the advocate's case. In the independent format each receives only the same starting material.
 
 ## Run with an API key
 
 Open the repository-root `.env` and paste keys after `OPENAI_API_KEY=` and `ANTHROPIC_API_KEY=` for the providers you use. On a fresh clone, copy `.env.example` to `.env` first. Git ignores `.env`. Live runs load it automatically, and existing process environment variables take precedence.
 
 All three profiles default to OpenAI. To use Claude for a role, set `"provider": "anthropic"` in its `debaters/<role>/config.json` and set `"model"` to a Claude model ID available to your account.
+
+For a single experiment, `--model provider/model-id` selects one model for all roles. With compatible reasoning models, use `--effort low` and `--max-output-tokens 1024` to limit generation. The token ceiling applies to each request, including reasoning tokens. Live transcripts include provider-reported usage for each attempt at a completed turn.
 
 ```powershell
 python -m debate --live --format sequential --topic topics/ai_belief.json --rounds 2
