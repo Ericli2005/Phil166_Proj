@@ -1,0 +1,5 @@
+{
+  "question": "When a person talks to a language-model chatbot, is there a definite entity they are talking to?",
+  "claim": "When a person talks to a language-model chatbot, there is a definite entity they are talking to.",
+  "context": "Candidates for the entity include the trained model, the character or persona the model plays, the particular conversation, the running computer process, and the company that deploys it. The same model may play many characters, and one character may be served by many copies of a model at once. Treat the possibility that there is no single answer, or no entity at all, as open."
+}

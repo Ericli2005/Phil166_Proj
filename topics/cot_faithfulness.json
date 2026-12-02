@@ -1,0 +1,5 @@
+{
+  "question": "Can a language model's written chain of thought be an honest report of the reasoning behind its answer?",
+  "claim": "A language model's written chain of thought can be a faithful report of the reasoning that produced its answer.",
+  "context": "A chain of thought is the step-by-step reasoning a model writes before giving its final answer. Researchers hope to monitor it for signs of unsafe intentions. The worry is that the written reasoning may be a plausible story produced alongside or after the real computation. Psychology finds that humans also sometimes confabulate reasons for their choices. Treat \"faithful report\" as open to definition, and distinguish whether such reports can be faithful from whether they always are."
+}
