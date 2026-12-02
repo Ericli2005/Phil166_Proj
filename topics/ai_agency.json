@@ -1,0 +1,5 @@
+{
+  "question": "Can an AI system be a genuine agent rather than a tool that behaves as if it has goals?",
+  "claim": "An AI system can be a genuine agent.",
+  "context": "Working definition: an agent is a system that pursues goals by choosing actions based on how it represents its situation. Treat this definition as open to challenge. In computer science, an agent is often anything autonomous, reactive, proactive and able to interact with other agents. Many philosophers require more, such as acting for reasons or having intentions. Consider whether agency comes in degrees or along several dimensions, and distinguish whether an AI system could be an agent from whether current systems are."
+}

@@ -1,0 +1,5 @@
+{
+  "question": "Can a statement such as \"the chatbot wants to help you\" be literally true?",
+  "claim": "Statements attributing desires to a language model, such as \"the chatbot wants to help you,\" can be literally true.",
+  "context": "Two views are in play, and neither is assumed correct. Interpretationism: a system has a desire when attributing that desire is the best way to explain and predict its behavior. Fictionalism: such statements are useful pretense, like describing what a character in a novel wants, and are not literally true. Distinguish literal truth from usefulness. Compare the case of a thermostat that wants the room to be warmer."
+}

@@ -1,0 +1,5 @@
+{
+  "question": "Can an AI language model understand the meaning of a sentence?",
+  "claim": "An AI language model can understand the meaning of a sentence.",
+  "context": "Working definition: to understand a sentence is to grasp what it says well enough to use it correctly in reasoning, answer questions about it, and recognize when it would be true. Treat this definition as open to challenge. Searle's Chinese Room argument holds that following rules for manipulating symbols never produces understanding, however good the outputs. Distinguish whether such a system can understand from whether current systems do, and distinguish understanding from consciousness."
+}
