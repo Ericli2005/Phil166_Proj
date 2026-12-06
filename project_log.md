@@ -22,3 +22,9 @@
 The closing judge now receives the original question alongside the latest claim. In a two-iteration baseline with GPT-4o-mini, both answers described “belief-like states,” leaving open whether those states qualified as beliefs. The baseline used five exchanges and a 300-word cap.
 
 GPT-6.2 Astra and Claude Opus 5.5 each completed three linked debates with two exchanges, a 150-word cap, low reasoning effort, and a 1,024-token ceiling per call. GPT distinguished a world estimate from a premise used in a drill and showed why a cautious action can conceal what the system expects. Claude initially required independently grounded content, then accepted the objection that even humans borrow concepts from experts. Its final debate identified a self-calibrating thermostat as a challenge to the revised criterion. These cases show sharper reasoning in these transcripts; model choice, exchange count, and word cap varied from the baseline. [Transcripts and run records](runs/ai_belief/2026-12-01/) · [Debate diagram](docs/debate-structure.md)
+
+## 2026-12-06 — Alice's prompts and the 19-topic sweep
+
+Merged Alice's role prompts and 18 new topics. Speakers can revisit a case when the judge requests it or a revised criterion changes the analysis. The independent critic can challenge the claim without seeing an advocate turn. The deception question now asks explicitly whether deception requires intent.
+
+Three independent live trials per topic use the same moderated format and gpt-4o-mini. The false-belief control received SUSPEND in all three closing assessments, even though its third final sentence directly affirms that a person can hold a false belief. Read the actual proposition alongside the revision label when evaluating the controls. [Decisions, transcripts, and control answers](experiments/2026-12-06-topic-sweep.md)

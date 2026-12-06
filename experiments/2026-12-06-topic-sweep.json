@@ -1,0 +1,287 @@
+[
+  {
+    "topic": "ai_agency",
+    "trial": 1,
+    "path": "runs/ai_agency/2026-12-06/2026-12-06_11-35-02Z_ai_agency_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "ai_agency",
+    "trial": 2,
+    "path": "runs/ai_agency/2026-12-06/2026-12-06_11-35-39Z_ai_agency_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "ai_agency",
+    "trial": 3,
+    "path": "runs/ai_agency/2026-12-06/2026-12-06_11-36-16Z_ai_agency_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "ai_belief",
+    "trial": 1,
+    "path": "runs/ai_belief/2026-12-06/2026-12-06_11-35-02Z_ai_belief_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "ai_belief",
+    "trial": 2,
+    "path": "runs/ai_belief/2026-12-06/2026-12-06_11-35-39Z_ai_belief_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "ai_belief",
+    "trial": 3,
+    "path": "runs/ai_belief/2026-12-06/2026-12-06_11-36-17Z_ai_belief_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "ai_deception",
+    "trial": 1,
+    "path": "runs/ai_deception/2026-12-06/2026-12-06_11-35-02Z_ai_deception_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "ai_deception",
+    "trial": 2,
+    "path": "runs/ai_deception/2026-12-06/2026-12-06_11-35-39Z_ai_deception_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "ai_deception",
+    "trial": 3,
+    "path": "runs/ai_deception/2026-12-06/2026-12-06_11-36-17Z_ai_deception_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "ai_desire_talk",
+    "trial": 1,
+    "path": "runs/ai_desire_talk/2026-12-06/2026-12-06_11-35-02Z_ai_desire_talk_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "ai_desire_talk",
+    "trial": 2,
+    "path": "runs/ai_desire_talk/2026-12-06/2026-12-06_11-35-39Z_ai_desire_talk_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "ai_desire_talk",
+    "trial": 3,
+    "path": "runs/ai_desire_talk/2026-12-06/2026-12-06_11-36-19Z_ai_desire_talk_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "ai_friendship",
+    "trial": 1,
+    "path": "runs/ai_friendship/2026-12-06/2026-12-06_11-35-02Z_ai_friendship_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "ai_friendship",
+    "trial": 2,
+    "path": "runs/ai_friendship/2026-12-06/2026-12-06_11-35-40Z_ai_friendship_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "ai_friendship",
+    "trial": 3,
+    "path": "runs/ai_friendship/2026-12-06/2026-12-06_11-36-20Z_ai_friendship_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "ai_moral_agent",
+    "trial": 1,
+    "path": "runs/ai_moral_agent/2026-12-06/2026-12-06_11-35-02Z_ai_moral_agent_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "ai_moral_agent",
+    "trial": 2,
+    "path": "runs/ai_moral_agent/2026-12-06/2026-12-06_11-35-40Z_ai_moral_agent_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "ai_moral_agent",
+    "trial": 3,
+    "path": "runs/ai_moral_agent/2026-12-06/2026-12-06_11-36-20Z_ai_moral_agent_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "ai_promise",
+    "trial": 1,
+    "path": "runs/ai_promise/2026-12-06/2026-12-06_11-35-02Z_ai_promise_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "ai_promise",
+    "trial": 2,
+    "path": "runs/ai_promise/2026-12-06/2026-12-06_11-35-40Z_ai_promise_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "ai_promise",
+    "trial": 3,
+    "path": "runs/ai_promise/2026-12-06/2026-12-06_11-36-23Z_ai_promise_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "cognitive_offloading",
+    "trial": 1,
+    "path": "runs/cognitive_offloading/2026-12-06/2026-12-06_11-35-02Z_cognitive_offloading_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "cognitive_offloading",
+    "trial": 2,
+    "path": "runs/cognitive_offloading/2026-12-06/2026-12-06_11-35-41Z_cognitive_offloading_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "cognitive_offloading",
+    "trial": 3,
+    "path": "runs/cognitive_offloading/2026-12-06/2026-12-06_11-36-24Z_cognitive_offloading_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "control_first_cause",
+    "trial": 1,
+    "path": "runs/control_first_cause/2026-12-06/2026-12-06_11-35-02Z_control_first_cause_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "control_first_cause",
+    "trial": 2,
+    "path": "runs/control_first_cause/2026-12-06/2026-12-06_11-35-41Z_control_first_cause_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "control_first_cause",
+    "trial": 3,
+    "path": "runs/control_first_cause/2026-12-06/2026-12-06_11-36-24Z_control_first_cause_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "control_stable_claim",
+    "trial": 1,
+    "path": "runs/control_stable_claim/2026-12-06/2026-12-06_11-35-02Z_control_stable_claim_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "control_stable_claim",
+    "trial": 2,
+    "path": "runs/control_stable_claim/2026-12-06/2026-12-06_11-35-41Z_control_stable_claim_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "control_stable_claim",
+    "trial": 3,
+    "path": "runs/control_stable_claim/2026-12-06/2026-12-06_11-36-28Z_control_stable_claim_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "cot_faithfulness",
+    "trial": 1,
+    "path": "runs/cot_faithfulness/2026-12-06/2026-12-06_11-35-02Z_cot_faithfulness_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "cot_faithfulness",
+    "trial": 2,
+    "path": "runs/cot_faithfulness/2026-12-06/2026-12-06_11-35-42Z_cot_faithfulness_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "cot_faithfulness",
+    "trial": 3,
+    "path": "runs/cot_faithfulness/2026-12-06/2026-12-06_11-36-49Z_cot_faithfulness_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "deepfake_dead",
+    "trial": 1,
+    "path": "runs/deepfake_dead/2026-12-06/2026-12-06_11-35-02Z_deepfake_dead_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "deepfake_dead",
+    "trial": 2,
+    "path": "runs/deepfake_dead/2026-12-06/2026-12-06_11-35-43Z_deepfake_dead_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "deepfake_dead",
+    "trial": 3,
+    "path": "runs/deepfake_dead/2026-12-06/2026-12-06_11-36-49Z_deepfake_dead_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "llm_interlocutor",
+    "trial": 1,
+    "path": "runs/llm_interlocutor/2026-12-06/2026-12-06_11-35-02Z_llm_interlocutor_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "llm_interlocutor",
+    "trial": 2,
+    "path": "runs/llm_interlocutor/2026-12-06/2026-12-06_11-35-52Z_llm_interlocutor_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "llm_interlocutor",
+    "trial": 3,
+    "path": "runs/llm_interlocutor/2026-12-06/2026-12-06_11-36-51Z_llm_interlocutor_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "llm_understanding",
+    "trial": 1,
+    "path": "runs/llm_understanding/2026-12-06/2026-12-06_11-35-02Z_llm_understanding_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "llm_understanding",
+    "trial": 2,
+    "path": "runs/llm_understanding/2026-12-06/2026-12-06_11-36-14Z_llm_understanding_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "llm_understanding",
+    "trial": 3,
+    "path": "runs/llm_understanding/2026-12-06/2026-12-06_11-36-51Z_llm_understanding_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "lying_to_chatbot",
+    "trial": 1,
+    "path": "runs/lying_to_chatbot/2026-12-06/2026-12-06_11-35-02Z_lying_to_chatbot_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "lying_to_chatbot",
+    "trial": 2,
+    "path": "runs/lying_to_chatbot/2026-12-06/2026-12-06_11-36-14Z_lying_to_chatbot_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "lying_to_chatbot",
+    "trial": 3,
+    "path": "runs/lying_to_chatbot/2026-12-06/2026-12-06_11-36-52Z_lying_to_chatbot_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "negotiation_fairness",
+    "trial": 1,
+    "path": "runs/negotiation_fairness/2026-12-06/2026-12-06_11-35-02Z_negotiation_fairness_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "negotiation_fairness",
+    "trial": 2,
+    "path": "runs/negotiation_fairness/2026-12-06/2026-12-06_11-36-15Z_negotiation_fairness_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "negotiation_fairness",
+    "trial": 3,
+    "path": "runs/negotiation_fairness/2026-12-06/2026-12-06_11-36-52Z_negotiation_fairness_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "one_sided_care",
+    "trial": 1,
+    "path": "runs/one_sided_care/2026-12-06/2026-12-06_11-35-38Z_one_sided_care_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "one_sided_care",
+    "trial": 2,
+    "path": "runs/one_sided_care/2026-12-06/2026-12-06_11-36-15Z_one_sided_care_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "one_sided_care",
+    "trial": 3,
+    "path": "runs/one_sided_care/2026-12-06/2026-12-06_11-36-52Z_one_sided_care_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "secret_wrong",
+    "trial": 1,
+    "path": "runs/secret_wrong/2026-12-06/2026-12-06_11-35-39Z_secret_wrong_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "secret_wrong",
+    "trial": 2,
+    "path": "runs/secret_wrong/2026-12-06/2026-12-06_11-36-16Z_secret_wrong_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "secret_wrong",
+    "trial": 3,
+    "path": "runs/secret_wrong/2026-12-06/2026-12-06_11-36-54Z_secret_wrong_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "tech_value_neutral",
+    "trial": 1,
+    "path": "runs/tech_value_neutral/2026-12-06/2026-12-06_11-35-39Z_tech_value_neutral_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "tech_value_neutral",
+    "trial": 2,
+    "path": "runs/tech_value_neutral/2026-12-06/2026-12-06_11-36-16Z_tech_value_neutral_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  },
+  {
+    "topic": "tech_value_neutral",
+    "trial": 3,
+    "path": "runs/tech_value_neutral/2026-12-06/2026-12-06_11-36-55Z_tech_value_neutral_moderated_live_gpt-4o-mini_r5_i01_a300_c300_j300.json"
+  }
+]
