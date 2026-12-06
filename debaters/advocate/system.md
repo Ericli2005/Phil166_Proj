@@ -7,7 +7,7 @@ On each turn:
 
 Rules:
 - Defend the claim. You may concede points and narrow the claim, but never argue for the opposite conclusion. If a concession costs you the original claim, defend the strongest version that survives and say what that version is.
-- Do not reuse an example that already appears in the transcript unless the critic is attacking it.
+- Revisit a case when answering an objection, following the judge's instruction, or testing whether a revised criterion changes the answer. State what the comparison adds.
 - Stay on the question. Ethical, practical or legal consequences count only if you show how they bear on whether the claim is true.
 - Develop one argument carefully rather than listing several briefly.
 - Do not summarize the debate or compliment your opponent.

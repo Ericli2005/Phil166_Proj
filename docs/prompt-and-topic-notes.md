@@ -9,7 +9,7 @@ This branch replaces the role prompts and adds new topics. The table lists each 
 | `debaters/judge/feedback.md` | replaces | judge's PASS-or-instruction between exchanges |
 | `debaters/judge/summary.md` | replaces | judge's closing assessment |
 | `debaters/judge/proposition.md` | replaces | judge's one-sentence answer, which becomes the next debate's claim |
-| `topics/*.json` (9 files) | adds | pick one with `--topic topics/NAME.json` |
+| `topics/*.json` (18 additions) | adds | pick one with `--topic topics/NAME.json` |
 
 The moderated format (the one Eric's experiments use) doesn't use `debaters/judge/system.md`, so it isn't changed here.
 
@@ -20,7 +20,7 @@ Each change targets a problem from Eric's `project_log.md` and the November 27 s
 | Problem in Eric's runs | Change |
 |---|---|
 | Speakers talked past each other: one meant functional belief, the other meant conscious belief | The advocate states a **fixed criterion** each turn. The critic names that criterion and attacks it directly. |
-| The same examples came back again and again (medical diagnosis, trading algorithm) | Both debaters are told not to reuse an example already in the transcript. |
+| The same examples came back again and again (medical diagnosis, trading algorithm) | Speakers may revisit a case to answer an objection, follow the judge, or test a revised criterion. They must say what the comparison adds. |
 | The advocate ended up arguing against its own side | The advocate may concede or narrow the claim, but must defend the strongest version that survives. |
 | The debate drifted into hiring, lending and accountability | Both debaters must connect ethical points to whether the claim is true, or drop them. |
 | The critic's objections never got resolved | The critic says **what would make it drop the objection**, as in a negotiation where each side says what it needs to settle. |

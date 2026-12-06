@@ -1,5 +1,5 @@
 {
-  "question": "Can an AI system deceive someone?",
+  "question": "Can an AI system deceive someone without intending to deceive?",
   "claim": "An AI system can deceive someone even if it has no intention to deceive.",
   "context": "Working definition, from traditional philosophy: to deceive is to intentionally cause someone to have a false belief. Some AI safety researchers instead use a functional definition: a system deceives when it systematically causes false beliefs in order to achieve some goal other than conveying the truth. Treat both definitions as open to challenge. Distinguish deception from simple error, such as a model stating a falsehood it was trained on."
 }
