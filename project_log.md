@@ -1,5 +1,7 @@
 # PHIL166AI project log
 
+For the research motivation, experiment chronology, transcript examples, and a six-slide presentation outline, see the [project history and presentation brief](docs/project-history.md).
+
 ## 2026-11-27 — Session 1: AI belief debates and iteration sweep — Ericli2005
 
 **Research question.** Can repeated debate improve the proposition “An AI system can possess beliefs”? We looked for a direct answer to an objection, a case that separates competing definitions of belief, and a judge’s revision that preserves what the exchange established.

@@ -18,4 +18,4 @@ flowchart TD
     I -->|No| End(["Done"])
 ```
 
-The original question and topic context carry through every iteration. A pass stays in the run log. The next iteration receives the closing answer as its opening claim and starts a new dialogue. The default uses five exchanges per iteration; the flagship comparison used two.
+The original question and topic context carry through every iteration. A pass stays in the run log. The next iteration receives the closing answer as its opening claim and starts a new dialogue. The December 1 AI-belief model comparison used two exchanges per iteration. The December 8 comparison across all 19 topics used the default of five. [Project history and experiment settings](project-history.md)
