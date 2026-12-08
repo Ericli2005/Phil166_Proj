@@ -56,7 +56,6 @@
   .claimbar { font: 500 21px/1.35 var(--serif); margin: 0 0 6px; }
   .meta { color: var(--muted); font-size: 13px; margin-bottom: 18px; display: flex; gap: 8px; flex-wrap: wrap; }
   .pill { background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: 2px 10px; }
-  .pill.live { border-color: var(--crit); color: var(--crit); }
   .round { display: flex; align-items: center; gap: 12px; margin: 26px 0 14px; color: var(--muted); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
   .round::before, .round::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 
@@ -147,7 +146,7 @@
     <div class="empty">
       <h2>No debate yet</h2>
       <p>Choose a claim, a model and a structure, then run the debate. Turns appear here as each speaker finishes.<br>
-      The offline mock costs nothing and shows the flow of turns.</p>
+      Every run makes live API calls, so the page shows the number of calls and asks before it starts.</p>
     </div>
   </section>
 </main>
@@ -175,7 +174,9 @@ async function init() {
     if (m.provider && !opts.keys[m.provider]) { o.disabled = true; o.text += " — no key"; }
     $("model").add(o);
   }
-  $("model").value = "mock";
+  const usable = [...$("model").options].filter((o) => !o.disabled);
+  $("model").value = usable.some((o) => o.value === opts.default_model) ? opts.default_model : (usable[0]?.value ?? "");
+  $("go").disabled = !usable.length;
   for (const p of opts.presets) $("preset").add(new Option(p.question || p.claim, p.name));
   $("structures").innerHTML = opts.structures.map((s, i) => `
     <label class="structure"><input type="radio" name="format" value="${s.id}" ${s.id === "sequential" ? "checked" : ""}>
@@ -198,9 +199,7 @@ function update() {
     : "Rounds are exchanges within one debate. Iterations need the moderated or premise-conclusion structure, which end in a proposition the next debate can take up.";
   const n = calls(format, r) * it;
   const per = it > 1 ? ` (${calls(format, r)} × ${it} iterations)` : "";
-  $("cost").innerHTML = model === "mock"
-    ? `${n} simulated turns${per} · offline, no API charges`
-    : `<b>${n} planned API calls</b>${per} to ${escapeHtml(model)} · retries may add calls · ${$("words").value} words per turn`;
+  $("cost").innerHTML = `<b>${n} planned API calls</b>${per} to ${escapeHtml(model)} · retries may add calls · ${$("words").value} words per turn`;
   const missing = Object.entries(opts.keys).filter(([, ok]) => !ok).map(([p]) => p);
   $("keynote").className = "keynote" + (missing.length ? " warn" : "");
   $("keynote").textContent = missing.length ? `No ${missing.join(" or ")} key in .env, so those models are disabled.` : "Keys loaded from .env.";
@@ -231,13 +230,11 @@ $("form").addEventListener("submit", async (e) => {
     iterations: $("iterations").disabled ? 1 : +$("iterations").value,
   };
   const total = calls(body.format, body.rounds) * body.iterations;
-  const live = body.model !== "mock";
-  if (live && !confirm(`This debate plans ${total} calls to ${body.model}. Your API account will be charged for these calls and any retries. Continue?`)) return;
+  if (!confirm(`This debate plans ${total} calls to ${body.model}. Your API account will be charged for these calls and any retries. Continue?`)) return;
 
   const stage = $("stage");
   stage.innerHTML = `<p class="claimbar">${escapeHtml(body.claim.trim())}</p>
-    <div class="meta"><span class="pill ${live ? "live" : ""}">${live ? "live" : "mock"}</span>
-    <span class="pill">${body.format.replace("-", " ")}</span><span class="pill">${escapeHtml(body.model)}</span>
+    <div class="meta"><span class="pill">${body.format.replace("-", " ")}</span><span class="pill">${escapeHtml(body.model)}</span>
     <span class="pill">${body.rounds} round${body.rounds > 1 ? "s" : ""}</span>
     ${body.iterations > 1 ? `<span class="pill">${body.iterations} iterations</span>` : ""}
     <span class="pill">${body.words} words/turn</span></div>`;

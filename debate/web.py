@@ -16,12 +16,12 @@ from .__main__ import FORMATS, ROOT, WORD_LIMIT, read_json, run, slug
 from .api import KEY_NAMES, load_keys
 
 PAGE = Path(__file__).with_name("web.html")
+DEFAULT_MODEL = "openai/gpt-4o-mini"
 MAX_ROUNDS = 5
 MAX_ITERATIONS = 5
 # Only these formats end in a proposition that can seed the next debate.
 ITERABLE = ("moderated", "premise-conclusion")
 MODELS = [
-    {"id": "mock", "label": "Offline mock (free, instant)", "provider": None},
     {"id": "openai/gpt-4o-mini", "label": "GPT-4o mini", "provider": "openai"},
     {"id": "openai/gpt-6.2-astra", "label": "GPT-6.2 Astra", "provider": "openai"},
     {"id": "anthropic/claude-haiku-5-5", "label": "Claude Haiku 5.5", "provider": "anthropic"},
@@ -56,7 +56,7 @@ def presets():
 def options():
     load_keys(ROOT / ".env")
     keys = {provider: bool(os.environ.get(name)) for provider, name in KEY_NAMES.items()}
-    return {"models": MODELS, "keys": keys, "presets": presets(), "max_rounds": MAX_ROUNDS,
+    return {"models": MODELS, "default_model": DEFAULT_MODEL, "keys": keys, "presets": presets(), "max_rounds": MAX_ROUNDS,
             "max_iterations": MAX_ITERATIONS, "iterable": list(ITERABLE),
             "default_words": WORD_LIMIT,
             "structures": [{"id": name, "description": STRUCTURES.get(name, "")} for name in FORMATS]}
@@ -71,8 +71,8 @@ def build_args(body, on_turn):
     structure = body.get("format")
     if structure not in FORMATS:
         raise ValueError("Choose a debate structure.")
-    model = body.get("model", "mock")
-    if model != "mock" and not re.fullmatch(r"(openai|anthropic)/[^/\s]+", str(model)):
+    model = body.get("model", DEFAULT_MODEL)
+    if not re.fullmatch(r"(openai|anthropic)/[^/\s]+", str(model)):
         raise ValueError("Choose a model.")
     try:
         rounds = int(body.get("rounds", 2))
@@ -92,12 +92,11 @@ def build_args(body, on_turn):
     question = str(body.get("question", "")).strip()
     if question:
         topic["question"] = question
-    live = model != "mock"
     return Namespace(
         format=structure, topic=None, from_run=None, rounds=rounds, iterations=iterations,
         max_words=words,
-        advocate_words=None, critic_words=None, judge_words=None, live=live,
-        model=model if live else None, max_output_tokens=None, effort=None,
+        advocate_words=None, critic_words=None, judge_words=None, live=True,
+        model=model, max_output_tokens=None, effort=None,
         topic_data=topic, topic_name="web-" + slug(" ".join(claim.split()[:6])), on_turn=on_turn)
 
 
@@ -161,8 +160,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Content-Type", "application/x-ndjson; charset=utf-8")
             self.send_header("Cache-Control", "no-store")
             self.end_headers()
-            emit({"type": "start", "mode": "live" if args.live else "mock", "format": args.format,
-                  "model": args.model or "mock", "rounds": args.rounds,
+            emit({"type": "start", "mode": "live", "format": args.format,
+                  "model": args.model, "rounds": args.rounds,
                   "iterations": args.iterations})
             try:
                 claim = args.topic_data["claim"]
