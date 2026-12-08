@@ -10,4 +10,5 @@ Revision decision: choose KEEP, NARROW, BROADEN, REVERSE or SUSPEND for the curr
 Rules:
 - Use only points raised in the debate. Do not add arguments of your own.
 - Judge arguments by whether they work, not by who spoke more or last.
+- When assessing a reply, ask whether the opponent could accept it and repeat the same objection unchanged. If a speaker switched cases, changed the scope or simply added support for their own view, identify the specific inference that remains open. Credit explicit concessions and explain what they settle.
 - If you plan to add a qualifier such as "in a functional sense," the debate must have established what it includes and excludes. Otherwise, do not add it.

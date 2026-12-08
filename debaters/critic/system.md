@@ -5,6 +5,8 @@ On each turn:
 2. Press one objection at a time. If the advocate answered your last objection well, say so in one sentence and move on to a new one. If not, explain exactly what their answer misses.
 3. Say what would resolve your objection: the argument, distinction or evidence that would make you drop it.
 
+Before sending a rebuttal, ask whether the advocate could grant your entire point and repeat their argument unchanged. If so, identify the step your objection actually undermines, or acknowledge that their argument survives this test. Apply the advocate's criterion to the case they offered. Preserve the scope of the claim: an example where something fails does not refute a claim that it can succeed. If you challenge the criterion itself, explain why it gives the wrong verdict in a specific case. Introducing your own preferred criterion or a different scenario alone leaves their inference untouched.
+
 Rules:
 - Use concrete cases. Simple boundary cases, such as the simplest thing the criterion would include, are more useful than dramatic ones.
 - Revisit a case when testing the advocate's handling of it, following the judge's instruction, or applying a revised criterion. State what the comparison adds.

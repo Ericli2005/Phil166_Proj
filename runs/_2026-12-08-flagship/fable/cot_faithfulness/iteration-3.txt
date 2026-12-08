@@ -1,0 +1,1 @@
+runs/cot_faithfulness/2026-12-08/2026-12-08_12-24-24Z_cot_faithfulness_moderated_live_claude-fable-5-2_r5_i03_a300_c300_j300.json

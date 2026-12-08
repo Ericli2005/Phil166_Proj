@@ -67,7 +67,9 @@ def judge_format_error(role, reply):
     if role == "judge_feedback":
         if not (sentence and len(reply.split()) <= 35
                 and re.match(r"^(Advocate|Critic|Both), ", reply)):
-            return "Return exactly PASS or one instruction under 36 words starting with Advocate, Critic, or Both, and ending with a period. Omit the recap."
+            return ("Edit your draft to exactly PASS or one plain-text instruction. Aim for "
+                    "15 words. Start with Advocate, Critic, or Both, followed by a comma "
+                    "and an imperative. Use just one period, at the very end.")
     elif not sentence:
         return "Answer original_question directly in one declarative sentence ending with a period. Spell out abbreviations and omit headings and explanations."
 
@@ -163,13 +165,20 @@ def run(args, iteration=1):
                 else:
                     reply = f"[Mock-{role}-{number}]"
                 error = judge_format_error(role, reply)
-                if len(reply.split()) > limit:
-                    error = f"Your reply exceeded {limit} words. Aim for {max(1, limit * 2 // 3)} words, retaining the required response format."
+                word_count = len(reply.split())
+                if word_count > limit:
+                    error = (f"Your draft contains {word_count} words. Rewrite it in at most "
+                             f"{max(1, limit // 2)} words. Keep only the central inference "
+                             "and the required response format.")
                 if not error:
                     break
                 if attempt == 3:
                     raise ValueError(f"{role} failed in round {number}: {error}")
-                message = json.dumps({**payload, "format_correction": error}, ensure_ascii=False)
+                correction = (f"{error} Replace your unpublished draft with a standalone turn. "
+                              "Use only the supplied arguments as the record of what speakers "
+                              "have already said.")
+                message = json.dumps({**payload, "previous_draft": reply,
+                                      "format_correction": correction}, ensure_ascii=False)
             turns.append({"role": role, "input": message, "output": reply})
             if usage:
                 turns[-1]["usage_by_attempt"] = usage
