@@ -52,6 +52,18 @@ Run `python -m debate --format moderated --rounds 5 --live` for the same dialogu
 
 The run JSON stores the judge's exact statement in `revised_proposition`. To iterate, use `python -m debate --format moderated --rounds 5 --from-run PATH_TO_RUN.json --live`. The new run starts with that proposition and the original topic context, records its source run, and begins a fresh dialogue.
 
+## Premise-conclusion debates
+
+`--format premise-conclusion` uses the moderated exchange order. Each advocate and critic turn and the judge's final summary must contain consecutively numbered premises followed by a single `C.` conclusion. Between exchanges the judge may pass or give the usual short prose instruction. The runner retries malformed turns before another speaker sees them. It checks the labels and layout. The speakers evaluate whether the premises support the conclusion.
+
+```powershell
+python -m debate --format premise-conclusion --topic topics/ai_belief.json --rounds 2 --iterations 2
+```
+
+The last judge turn supplies both the full argument and the revised proposition. The next iteration starts from the exact text after `C.` with fresh dialogue history. The shared [argument guide](debaters/argument-form.md) summarizes Sober chapters 2–3 and the four homework samples. Each role has its own `debaters/<role>/premise-conclusion.md` prompt. The format uses the same model configurations as the moderated debate.
+
+Select **Premise Conclusion** in the web demo to run this structure. Two scripted, two-round examples show how it handles a judge intervention in [AI belief](experiments/premise-conclusion-ai_belief.md) and a judge pass in [the first-cause argument](experiments/premise-conclusion-control_first_cause.md).
+
 ## Iterations and word limits
 
 `--rounds` counts exchanges inside one debate. `--iterations` counts complete debates, including the first. With the moderated format, each new debate starts from the preceding judge's exact proposition, retains the original topic context, and begins with an empty dialogue history. Each completed iteration is saved separately. To continue an interrupted chain, pass its latest JSON with `--from-run` and specify the number of additional iterations.

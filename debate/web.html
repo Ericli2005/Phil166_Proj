@@ -140,7 +140,8 @@ const LABELS = { advocate: "Advocate", critic: "Critic", judge: "Judge", judge_f
 let opts, controller;
 
 function calls(format, r) {
-  return { sequential: 3 * r, independent: 3 * r, "final-summary": 2 * r + 1, moderated: 3 * r + 1 }[format] ?? 3 * r;
+  return { sequential: 3 * r, independent: 3 * r, "final-summary": 2 * r + 1,
+           moderated: 3 * r + 1, "premise-conclusion": 3 * r }[format];
 }
 function escapeHtml(s) { return s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }
 function prose(text) {
@@ -171,7 +172,7 @@ function update() {
   const n = calls(format, r);
   $("cost").innerHTML = model === "mock"
     ? `${n} simulated turns · offline, no API charges`
-    : `<b>${n} live API calls</b> to ${escapeHtml(model)} · each turn capped at ${$("words").value} words`;
+    : `<b>${n} planned API calls</b> to ${escapeHtml(model)} · retries may add calls · ${$("words").value} words per turn`;
   const missing = Object.entries(opts.keys).filter(([, ok]) => !ok).map(([p]) => p);
   $("keynote").className = "keynote" + (missing.length ? " warn" : "");
   $("keynote").textContent = missing.length ? `No ${missing.join(" or ")} key in .env, so those models are disabled.` : "Keys loaded from .env.";
@@ -201,7 +202,7 @@ $("form").addEventListener("submit", async (e) => {
     rounds: +$("rounds").value, words: +$("words").value,
   };
   const live = body.model !== "mock";
-  if (live && !confirm(`This makes ${calls(body.format, body.rounds)} live calls to ${body.model}, which your API account will be charged for. Continue?`)) return;
+  if (live && !confirm(`This debate plans ${calls(body.format, body.rounds)} calls to ${body.model}. Your API account will be charged for these calls and any retries. Continue?`)) return;
 
   const stage = $("stage");
   stage.innerHTML = `<p class="claimbar">${escapeHtml(body.claim.trim())}</p>
@@ -243,7 +244,8 @@ $("form").addEventListener("submit", async (e) => {
         stage.insertAdjacentHTML("beforeend", `<div class="round">Round ${round}</div>`);
       }
       const pass = ev.role === "judge_feedback" && ev.output === "PASS";
-      const label = (ev.role === "judge" && ["final-summary", "moderated"].includes(body.format)) ? "Judge’s summary"
+      const label = (ev.role === "judge" && body.format === "premise-conclusion") ? "Judge’s closing argument"
+                  : (ev.role === "judge" && ["final-summary", "moderated"].includes(body.format)) ? "Judge’s summary"
                   : (ev.role === "judge" ? "Judge’s revision" : LABELS[ev.role] || ev.role);
       stage.insertAdjacentHTML("beforeend", pass
         ? `<div class="turn judge_feedback pass">Judge passes — no intervention needed.</div>`
@@ -266,7 +268,7 @@ $("form").addEventListener("submit", async (e) => {
     const after = {
       advocate: "Critic is thinking…",
       critic: (f === "sequential" || f === "independent" || last) ? "Judge is deliberating…"
-              : f === "moderated" ? "Judge is reviewing the exchange…" : "Advocate is thinking…",
+              : ["moderated", "premise-conclusion"].includes(f) ? "Judge is reviewing the exchange…" : "Advocate is thinking…",
       judge: (f === "moderated") ? "Judge is writing a one-sentence answer…"
              : (last ? "Saving transcript…" : "Advocate is thinking…"),
       judge_feedback: "Advocate is thinking…",

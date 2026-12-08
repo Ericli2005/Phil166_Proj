@@ -31,6 +31,7 @@ STRUCTURES = {
     "independent": "The advocate and critic argue without seeing each other; the judge revises the claim each round.",
     "final-summary": "Advocate and critic alternate with the full dialogue visible; the judge summarizes once at the end.",
     "moderated": "Like final-summary, but the judge may steer between exchanges and closes with a one-sentence answer.",
+    "premise-conclusion": "Both speakers give numbered premises and a conclusion. The judge may intervene in prose and closes with an argument of its own.",
 }
 # Serialize live runs so a double click cannot start two paid debates at once.
 RUN_LOCK = threading.Lock()

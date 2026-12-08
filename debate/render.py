@@ -19,7 +19,11 @@ def render(record):
                 label = "Judge’s revised proposition"
             if label == "Judge" and "final_summary" in record:
                 label = "Judge’s final summary"
-            lines.extend([f"### {label}", "", turn["output"], ""])
+            output = turn["output"]
+            if record["format"] == "premise-conclusion" and turn["role"] != "judge_feedback":
+                # A blank line ends the Markdown numbered list before the conclusion.
+                output = "\n\n".join(line.strip() for line in output.splitlines() if line.strip())
+            lines.extend([f"### {label}", "", output, ""])
     return "\n".join(lines)
 
 

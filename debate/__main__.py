@@ -6,12 +6,13 @@ from pathlib import Path
 from datetime import datetime, timezone
 
 from .api import KEY_NAMES, generate, load_keys
-from .formats import final_summary, independent, moderated, sequential
+from .formats import final_summary, independent, moderated, premise_conclusion, sequential
 from .render import render
 
 ROOT = Path(__file__).resolve().parents[1]
-FORMATS = {"sequential": sequential, "independent": independent,
-           "final-summary": final_summary, "moderated": moderated}
+FORMATS = {"sequential": sequential.run_round, "independent": independent.run_round,
+           "final-summary": final_summary.run_exchange, "moderated": moderated.run_exchange,
+           "premise-conclusion": premise_conclusion.run_round}
 WORD_LIMIT = 300
 
 
@@ -102,10 +103,15 @@ def run(args, iteration=1):
     profiles = {}
     limits = {role: getattr(args, role + "_words") or args.max_words
               for role in ("advocate", "critic", "judge")}
-    summarize_at_end = args.format in ("final-summary", "moderated")
+    structured = args.format == "premise-conclusion"
+    if structured and min(limits.values()) < 4:
+        raise ValueError("Premise-conclusion turns need at least four words, counting both labels.")
+    summarize_at_end = args.format in ("final-summary", "moderated") or structured
     roles = ["advocate", "critic", "judge"]
+    if args.format == "moderated" or structured:
+        roles.append("judge_feedback")
     if args.format == "moderated":
-        roles.extend(["judge_feedback", "judge_proposition"])
+        roles.append("judge_proposition")
     for role in roles:
         folder = ROOT / "debaters" / ("judge" if role.startswith("judge_") else role)
         config = read_json(folder / "config.json")
@@ -120,7 +126,13 @@ def run(args, iteration=1):
             filename = "feedback.md"
         if role == "judge_proposition":
             filename = "proposition.md"
+        structured_argument = structured and role in ("advocate", "critic", "judge")
+        if structured_argument:
+            filename = "premise-conclusion.md"
         prompt = (folder / filename).read_text(encoding="utf-8").strip()
+        if structured_argument:
+            guide = ROOT / "debaters" / "argument-form.md"
+            prompt += "\n\n" + guide.read_text(encoding="utf-8").strip()
         if not isinstance(model, str) or not model.strip() or not prompt:
             raise ValueError(f"Check the model and system prompt for {role}.")
         if args.format == "moderated" and role in ("advocate", "critic"):
@@ -158,6 +170,7 @@ def run(args, iteration=1):
                 payload["original_question"] = original_question
             message = json.dumps(payload, ensure_ascii=False)
             limit = limits[role.split("_")[0]]
+            needs_argument = structured and role in ("advocate", "critic", "judge")
             usage = []
             for attempt in range(4):
                 if args.live:
@@ -166,13 +179,19 @@ def run(args, iteration=1):
                     reply = "PASS"
                 elif role == "judge_proposition":
                     reply = "Mock."
+                elif structured:
+                    reply = f"1. Mock-{role}-premise-{number}.\nC. Mock-{role}-conclusion-{number}."
                 else:
                     reply = f"[Mock-{role}-{number}]"
-                error = judge_format_error(role, reply)
+                if needs_argument:
+                    error = premise_conclusion.argument_error(reply)
+                else:
+                    error = judge_format_error(role, reply)
                 word_count = len(reply.split())
                 if word_count > limit:
+                    target = max(4 if needs_argument else 1, limit // 2)
                     error = (f"Your draft contains {word_count} words. Rewrite it in at most "
-                             f"{max(1, limit // 2)} words. Keep only the central inference "
+                             f"{target} words. Keep only the central inference "
                              "and the required response format.")
                 if not error:
                     break
@@ -194,11 +213,13 @@ def run(args, iteration=1):
 
         round_record = {"number": number, "starting_claim": claim, "turns": turns}
         if summarize_at_end:
-            summary = FORMATS[args.format].run_exchange(ask, history, number == args.rounds)
+            summary = FORMATS[args.format](ask, history, number == args.rounds)
             if summary is not None:
                 record["final_summary"] = summary
+                if structured:
+                    record["revised_proposition"] = premise_conclusion.conclusion(summary)
         else:
-            claim = FORMATS[args.format].run_round(ask)
+            claim = FORMATS[args.format](ask)
             round_record["revision"] = claim
             record["final_revision"] = claim
         record["rounds"].append(round_record)
@@ -244,8 +265,8 @@ def main():
     if args.iterations < 1 or any(n is not None and n < 1 for n in (
             args.max_words, args.advocate_words, args.critic_words, args.judge_words)):
         parser.error("Iteration counts and word limits must be positive.")
-    if args.iterations > 1 and args.format != "moderated":
-        parser.error("Multiple iterations require the moderated format's revised proposition.")
+    if args.iterations > 1 and args.format not in ("moderated", "premise-conclusion"):
+        parser.error("Multiple iterations require the moderated or premise-conclusion format.")
     try:
         for iteration in range(1, args.iterations + 1):
             args.from_run = run(args, iteration)
