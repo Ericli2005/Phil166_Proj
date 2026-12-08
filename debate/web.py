@@ -17,6 +17,9 @@ from .api import KEY_NAMES, load_keys
 
 PAGE = Path(__file__).with_name("web.html")
 MAX_ROUNDS = 5
+MAX_ITERATIONS = 5
+# Only these formats end in a proposition that can seed the next debate.
+ITERABLE = ("moderated", "premise-conclusion")
 MODELS = [
     {"id": "mock", "label": "Offline mock (free, instant)", "provider": None},
     {"id": "openai/gpt-4o-mini", "label": "GPT-4o mini", "provider": "openai"},
@@ -54,6 +57,7 @@ def options():
     load_keys(ROOT / ".env")
     keys = {provider: bool(os.environ.get(name)) for provider, name in KEY_NAMES.items()}
     return {"models": MODELS, "keys": keys, "presets": presets(), "max_rounds": MAX_ROUNDS,
+            "max_iterations": MAX_ITERATIONS, "iterable": list(ITERABLE),
             "default_words": WORD_LIMIT,
             "structures": [{"id": name, "description": STRUCTURES.get(name, "")} for name in FORMATS]}
 
@@ -72,11 +76,16 @@ def build_args(body, on_turn):
         raise ValueError("Choose a model.")
     try:
         rounds = int(body.get("rounds", 2))
+        iterations = int(body.get("iterations", 1))
         words = int(body.get("words", WORD_LIMIT))
     except (TypeError, ValueError):
         raise ValueError("Rounds and word limit must be whole numbers.") from None
     if not 1 <= rounds <= MAX_ROUNDS:
         raise ValueError(f"Choose between 1 and {MAX_ROUNDS} rounds.")
+    if not 1 <= iterations <= MAX_ITERATIONS:
+        raise ValueError(f"Choose between 1 and {MAX_ITERATIONS} iterations.")
+    if iterations > 1 and structure not in ITERABLE:
+        raise ValueError("Multiple iterations need the moderated or premise-conclusion structure.")
     if not 30 <= words <= 600:
         raise ValueError("Choose a word limit between 30 and 600.")
     topic = {"claim": claim, "context": str(body.get("context", "")).strip()}
@@ -85,7 +94,8 @@ def build_args(body, on_turn):
         topic["question"] = question
     live = model != "mock"
     return Namespace(
-        format=structure, topic=None, from_run=None, rounds=rounds, max_words=words,
+        format=structure, topic=None, from_run=None, rounds=rounds, iterations=iterations,
+        max_words=words,
         advocate_words=None, critic_words=None, judge_words=None, live=live,
         model=model if live else None, max_output_tokens=None, effort=None,
         topic_data=topic, topic_name="web-" + slug(" ".join(claim.split()[:6])), on_turn=on_turn)
@@ -133,9 +143,12 @@ class Handler(BaseHTTPRequestHandler):
             self.wfile.write((json.dumps(event, ensure_ascii=False) + "\n").encode())
             self.wfile.flush()
 
+        current = {"iteration": 1}
+
         def on_turn(number, turn):
-            emit({"type": "turn", "round": number, "role": turn["role"], "output": turn["output"],
-                  "words": len(turn["output"].split()), "attempts": len(turn.get("usage_by_attempt", [])) or 1})
+            emit({"type": "turn", "iteration": current["iteration"], "round": number,
+                  "role": turn["role"], "output": turn["output"], "words": len(turn["output"].split()),
+                  "attempts": len(turn.get("usage_by_attempt", [])) or 1})
 
         try:
             args = build_args(body, on_turn)
@@ -149,14 +162,26 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Cache-Control", "no-store")
             self.end_headers()
             emit({"type": "start", "mode": "live" if args.live else "mock", "format": args.format,
-                  "model": args.model or "mock", "rounds": args.rounds})
+                  "model": args.model or "mock", "rounds": args.rounds,
+                  "iterations": args.iterations})
             try:
-                path = run(args)
-                record = read_json(path)
-                emit({"type": "done", "transcript": str(path.relative_to(ROOT)),
-                      "revised_proposition": record.get("revised_proposition"),
-                      "final_summary": record.get("final_summary"),
-                      "final_revision": record.get("final_revision")})
+                claim = args.topic_data["claim"]
+                chain = []
+                # Same chaining as the CLI: each iteration debates the previous judge's
+                # proposition with fresh dialogue and the original question and context.
+                for iteration in range(1, args.iterations + 1):
+                    current["iteration"] = iteration
+                    emit({"type": "iteration", "iteration": iteration, "claim": claim})
+                    path = run(args, iteration)
+                    args.from_run = path
+                    record = read_json(path)
+                    claim = record.get("revised_proposition")
+                    chain.append(str(path.relative_to(ROOT)))
+                    emit({"type": "iteration_done", "iteration": iteration,
+                          "transcript": chain[-1], "revised_proposition": claim,
+                          "final_summary": record.get("final_summary"),
+                          "final_revision": record.get("final_revision")})
+                emit({"type": "done", "transcripts": chain})
             except (BrokenPipeError, ConnectionResetError):
                 self.log_message("Browser disconnected; debate stopped.")
             except (ValueError, RuntimeError, OSError, KeyError, IndexError) as error:

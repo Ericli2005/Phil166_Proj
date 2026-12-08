@@ -19,7 +19,7 @@ Both commands print the path of a JSON transcript under `runs/<topic>/<YYYY-MM-D
 
 ## Web demo
 
-`python -m debate.web` starts a local page at http://127.0.0.1:8000. Type a claim or choose a preset topic, then pick a model and a debate structure. Turns appear as each speaker finishes. The offline mock is free. Live models need the matching key in `.env` and ask for confirmation before running. The page allows up to five rounds and saves each run under `runs/web-<claim>/` like a command-line run. The server listens only on this machine.
+`python -m debate.web` starts a local page at http://127.0.0.1:8000. Type a claim or choose a preset topic, then pick a model and a debate structure. Turns appear as each speaker finishes. The offline mock is free. Live models need the matching key in `.env` and ask for confirmation before running. The page allows up to five rounds and five iterations. Iterations work with the moderated and premise-conclusion structures, as on the command line. Each iteration starts a fresh debate from the previous judge's proposition, and the page ends by showing how the proposition changed. Each iteration is saved under `runs/web-<claim>/` like a command-line run. The server listens only on this machine.
 
 ## Run with an API key
 
