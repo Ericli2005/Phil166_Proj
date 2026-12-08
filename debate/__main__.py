@@ -86,6 +86,10 @@ def run(args, iteration=1):
         original_question = original_run_question(args.from_run, previous)
         topic_name = previous.get("topic_name") or previous["topic"]["claim"]
         iteration = previous.get("iteration", iteration - 1) + 1
+    elif getattr(args, "topic_data", None):
+        # Callers such as the web demo supply a topic without a file.
+        topic = args.topic_data
+        topic_name = args.topic_name
     else:
         topic = read_json(args.topic)
         topic_name = args.topic.stem
@@ -184,6 +188,8 @@ def run(args, iteration=1):
                 turns[-1]["usage_by_attempt"] = usage
             if role == "judge_proposition":
                 record["revised_proposition"] = reply
+            if getattr(args, "on_turn", None):
+                args.on_turn(number, turns[-1])
             return reply
 
         round_record = {"number": number, "starting_claim": claim, "turns": turns}

@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dialectic — debate demo</title>
+<style>
+  :root {
+    --bg: #f6f3ee; --panel: #fffdf9; --ink: #1f1d1a; --muted: #6b665e; --line: #e3ddd2;
+    --accent: #3d4f7c; --accent-ink: #fff;
+    --adv: #2f5d8a; --adv-bg: #eaf1f8; --crit: #9a3b2e; --crit-bg: #f8ece9;
+    --judge: #7a5a12; --judge-bg: #f7f0dd;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--sans); }
+  header { padding: 28px 40px 18px; border-bottom: 1px solid var(--line); display: flex; align-items: baseline; gap: 16px; }
+  header h1 { margin: 0; font: 600 26px var(--serif); letter-spacing: .01em; }
+  header p { margin: 0; color: var(--muted); }
+  main { display: grid; grid-template-columns: 380px 1fr; gap: 28px; padding: 28px 40px 60px; max-width: 1400px; margin: 0 auto; }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr; padding: 20px; } header { padding: 20px; flex-direction: column; gap: 4px; } }
+
+  form { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px; align-self: start; position: sticky; top: 20px; }
+  label.field { display: block; font-weight: 600; font-size: 13px; margin: 18px 0 6px; }
+  label.field:first-child { margin-top: 0; }
+  .hint { font-weight: 400; color: var(--muted); }
+  textarea, select, input[type=number] { width: 100%; font: inherit; color: inherit; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; }
+  textarea { resize: vertical; }
+  textarea#claim { font: 16px/1.45 var(--serif); min-height: 84px; }
+  textarea:focus, select:focus, input:focus { outline: 2px solid color-mix(in srgb, var(--accent) 35%, transparent); border-color: var(--accent); }
+  details summary { cursor: pointer; color: var(--muted); font-size: 13px; margin-top: 10px; }
+  details textarea { margin-top: 8px; min-height: 70px; font-size: 14px; }
+
+  .structures { display: grid; gap: 8px; }
+  .structure { display: block; border: 1px solid var(--line); border-radius: 9px; padding: 10px 12px; cursor: pointer; background: #fff; }
+  .structure:has(input:checked) { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+  .structure input { position: absolute; opacity: 0; }
+  .structure b { display: block; font-size: 14px; text-transform: capitalize; }
+  .structure span { display: block; color: var(--muted); font-size: 12.5px; line-height: 1.4; margin-top: 2px; }
+
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .keynote { font-size: 12.5px; margin-top: 6px; color: var(--muted); }
+  .keynote.warn { color: var(--crit); }
+  .cost { margin-top: 18px; font-size: 13px; color: var(--muted); padding: 10px 12px; background: var(--bg); border-radius: 8px; }
+  button { margin-top: 14px; width: 100%; padding: 12px; font: 600 15px var(--sans); border: 0; border-radius: 9px; background: var(--accent); color: var(--accent-ink); cursor: pointer; }
+  button:disabled { opacity: .55; cursor: default; }
+  button.secondary { background: transparent; color: var(--muted); border: 1px solid var(--line); margin-top: 8px; font-weight: 500; }
+
+  #stage { min-height: 60vh; }
+  .empty { border: 1px dashed var(--line); border-radius: 12px; padding: 60px 30px; text-align: center; color: var(--muted); }
+  .empty h2 { font: 500 22px var(--serif); color: var(--ink); margin: 0 0 8px; }
+  .claimbar { font: 500 21px/1.35 var(--serif); margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; margin-bottom: 18px; display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill { background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: 2px 10px; }
+  .pill.live { border-color: var(--crit); color: var(--crit); }
+  .round { display: flex; align-items: center; gap: 12px; margin: 26px 0 14px; color: var(--muted); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+  .round::before, .round::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+  .turn { max-width: 78%; margin: 0 0 14px; padding: 14px 16px; border-radius: 12px; animation: rise .35s ease-out; }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+  .turn .who { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; display: flex; justify-content: space-between; gap: 12px; }
+  .turn .who small { font-weight: 500; letter-spacing: 0; text-transform: none; opacity: .75; }
+  .turn .body { font: 15.5px/1.6 var(--serif); }
+  .turn .body p { margin: 0 0 .7em; } .turn .body p:last-child { margin: 0; }
+  .advocate { background: var(--adv-bg); border-left: 3px solid var(--adv); }
+  .advocate .who { color: var(--adv); }
+  .critic { background: var(--crit-bg); border-right: 3px solid var(--crit); margin-left: auto; }
+  .critic .who { color: var(--crit); }
+  .judge, .judge_feedback, .judge_proposition { background: var(--judge-bg); border-top: 3px solid var(--judge); margin-left: auto; margin-right: auto; max-width: 88%; }
+  .judge .who, .judge_feedback .who, .judge_proposition .who { color: var(--judge); }
+  .judge_feedback.pass { background: transparent; border: 0; padding: 0; text-align: center; color: var(--muted); font-size: 13px; max-width: none; }
+
+  .pending { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; margin: 8px 0 18px; }
+  .dots span { display: inline-block; width: 6px; height: 6px; margin-right: 3px; border-radius: 50%; background: var(--muted); animation: blink 1.2s infinite; }
+  .dots span:nth-child(2) { animation-delay: .2s; } .dots span:nth-child(3) { animation-delay: .4s; }
+  @keyframes blink { 0%, 80%, 100% { opacity: .2; } 40% { opacity: 1; } }
+
+  .result { margin-top: 28px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; }
+  .result h3 { margin: 0 0 8px; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .result .answer { font: 500 19px/1.45 var(--serif); }
+  .result .path { margin-top: 14px; font: 12px ui-monospace, Menlo, monospace; color: var(--muted); word-break: break-all; }
+  .error { margin-top: 20px; background: var(--crit-bg); color: var(--crit); border-radius: 10px; padding: 14px 16px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Dialectic</h1>
+  <p>Can repeated debate improve a philosophical proposition? Pose a claim and watch an advocate, a critic and a judge work on it.</p>
+</header>
+<main>
+  <form id="form" autocomplete="off">
+    <label class="field" for="preset">Start from <span class="hint">(optional)</span></label>
+    <select id="preset"><option value="">Write my own claim…</option></select>
+
+    <label class="field" for="claim">Claim to debate</label>
+    <textarea id="claim" required placeholder="e.g. An AI system can possess beliefs."></textarea>
+    <details id="ctxbox">
+      <summary>Add context, definitions or a guiding question</summary>
+      <textarea id="question" rows="2" placeholder="Guiding question (optional), e.g. Can an AI system possess beliefs?"></textarea>
+      <textarea id="context" placeholder="Context or working definitions (optional)"></textarea>
+    </details>
+
+    <label class="field" for="model">Model</label>
+    <select id="model"></select>
+    <div id="keynote" class="keynote"></div>
+
+    <label class="field">Debate structure</label>
+    <div id="structures" class="structures"></div>
+
+    <div class="row">
+      <div>
+        <label class="field" for="rounds">Rounds</label>
+        <input id="rounds" type="number" min="1" max="5" value="2">
+      </div>
+      <div>
+        <label class="field" for="words">Words per turn</label>
+        <input id="words" type="number" min="30" max="600" step="10" value="150">
+      </div>
+    </div>
+
+    <div id="cost" class="cost"></div>
+    <button id="go" type="submit">Run debate</button>
+    <button id="stop" type="button" class="secondary" hidden>Stop</button>
+  </form>
+
+  <section id="stage">
+    <div class="empty">
+      <h2>No debate yet</h2>
+      <p>Choose a claim, a model and a structure, then run the debate. Turns appear here as each speaker finishes.<br>
+      The offline mock costs nothing and shows the flow of turns.</p>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const LABELS = { advocate: "Advocate", critic: "Critic", judge: "Judge", judge_feedback: "Judge’s feedback",
+                 judge_proposition: "Judge’s answer" };
+let opts, controller;
+
+function calls(format, r) {
+  return { sequential: 3 * r, independent: 3 * r, "final-summary": 2 * r + 1, moderated: 3 * r + 1 }[format] ?? 3 * r;
+}
+function escapeHtml(s) { return s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]); }
+function prose(text) {
+  return escapeHtml(text).split(/\n{2,}/).map((p) =>
+    "<p>" + p.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\*(.+?)\*/g, "<i>$1</i>").replace(/\n/g, "<br>") + "</p>").join("");
+}
+
+async function init() {
+  opts = await (await fetch("/api/options")).json();
+  for (const m of opts.models) {
+    const o = new Option(m.label, m.id);
+    if (m.provider && !opts.keys[m.provider]) { o.disabled = true; o.text += " — no key"; }
+    $("model").add(o);
+  }
+  $("model").value = "mock";
+  for (const p of opts.presets) $("preset").add(new Option(p.question || p.claim, p.name));
+  $("structures").innerHTML = opts.structures.map((s, i) => `
+    <label class="structure"><input type="radio" name="format" value="${s.id}" ${s.id === "sequential" ? "checked" : ""}>
+      <b>${s.id.replace("-", " ")}</b><span>${s.description}</span></label>`).join("");
+  $("rounds").max = opts.max_rounds;
+  $("form").addEventListener("input", update);
+  update();
+}
+
+function update() {
+  const model = $("model").value, format = document.querySelector("input[name=format]:checked").value;
+  const r = Math.max(1, Math.min(opts.max_rounds, +$("rounds").value || 1));
+  const n = calls(format, r);
+  $("cost").innerHTML = model === "mock"
+    ? `${n} simulated turns · offline, no API charges`
+    : `<b>${n} live API calls</b> to ${escapeHtml(model)} · each turn capped at ${$("words").value} words`;
+  const missing = Object.entries(opts.keys).filter(([, ok]) => !ok).map(([p]) => p);
+  $("keynote").className = "keynote" + (missing.length ? " warn" : "");
+  $("keynote").textContent = missing.length ? `No ${missing.join(" or ")} key in .env, so those models are disabled.` : "Keys loaded from .env.";
+}
+
+$("preset").addEventListener("change", () => {
+  const p = opts.presets.find((x) => x.name === $("preset").value);
+  $("claim").value = p ? p.claim : ""; $("question").value = p ? p.question : ""; $("context").value = p ? p.context : "";
+  $("ctxbox").open = !!(p && (p.context || p.question));
+});
+
+function setPending(text) {
+  let el = document.querySelector(".pending");
+  if (!text) { el?.remove(); return; }
+  if (!el) { el = document.createElement("div"); el.className = "pending"; $("stage").append(el); }
+  el.innerHTML = `<span class="dots"><span></span><span></span><span></span></span>${text}`;
+  el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+
+$("stop").addEventListener("click", () => controller?.abort());
+
+$("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const body = {
+    claim: $("claim").value, question: $("question").value, context: $("context").value,
+    model: $("model").value, format: document.querySelector("input[name=format]:checked").value,
+    rounds: +$("rounds").value, words: +$("words").value,
+  };
+  const live = body.model !== "mock";
+  if (live && !confirm(`This makes ${calls(body.format, body.rounds)} live calls to ${body.model}, which your API account will be charged for. Continue?`)) return;
+
+  const stage = $("stage");
+  stage.innerHTML = `<p class="claimbar">${escapeHtml(body.claim.trim())}</p>
+    <div class="meta"><span class="pill ${live ? "live" : ""}">${live ? "live" : "mock"}</span>
+    <span class="pill">${body.format.replace("-", " ")}</span><span class="pill">${escapeHtml(body.model)}</span>
+    <span class="pill">${body.rounds} round${body.rounds > 1 ? "s" : ""}</span><span class="pill">${body.words} words/turn</span></div>`;
+  $("go").disabled = true; $("stop").hidden = false;
+  controller = new AbortController();
+  let round = 0;
+  setPending("Advocate is thinking…");
+  try {
+    const res = await fetch("/api/debate", { method: "POST", body: JSON.stringify(body),
+      headers: { "Content-Type": "application/json" }, signal: controller.signal });
+    if (!res.ok) throw new Error((await res.json()).error || res.statusText);
+    const reader = res.body.getReader(), dec = new TextDecoder();
+    let buf = "";
+    for (;;) {
+      const { value, done } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let i;
+      while ((i = buf.indexOf("\n")) >= 0) {
+        const line = buf.slice(0, i); buf = buf.slice(i + 1);
+        if (line.trim()) handle(JSON.parse(line));
+      }
+    }
+  } catch (err) {
+    if (err.name !== "AbortError") showError(err.message);
+    else showError("Stopped. Turns already requested may still be billed.");
+  } finally {
+    setPending(null); $("go").disabled = false; $("stop").hidden = true;
+  }
+
+  function handle(ev) {
+    if (ev.type === "turn") {
+      setPending(null);
+      if (ev.round !== round) {
+        round = ev.round;
+        stage.insertAdjacentHTML("beforeend", `<div class="round">Round ${round}</div>`);
+      }
+      const pass = ev.role === "judge_feedback" && ev.output === "PASS";
+      const label = (ev.role === "judge" && ["final-summary", "moderated"].includes(body.format)) ? "Judge’s summary"
+                  : (ev.role === "judge" ? "Judge’s revision" : LABELS[ev.role] || ev.role);
+      stage.insertAdjacentHTML("beforeend", pass
+        ? `<div class="turn judge_feedback pass">Judge passes — no intervention needed.</div>`
+        : `<div class="turn ${ev.role}"><div class="who">${label}<small>${ev.words} words${ev.attempts > 1 ? ` · ${ev.attempts} drafts` : ""}</small></div>
+           <div class="body">${prose(ev.output)}</div></div>`);
+      setPending(nextLabel(ev));
+    } else if (ev.type === "done") {
+      setPending(null);
+      const answer = ev.revised_proposition || ev.final_revision || ev.final_summary;
+      const heading = ev.revised_proposition ? "The judge’s answer" : ev.final_revision ? "Final revised claim" : "Final summary";
+      stage.insertAdjacentHTML("beforeend", `<div class="result"><h3>${heading}</h3>
+        <div class="answer">${prose(answer || "")}</div><div class="path">Saved to ${escapeHtml(ev.transcript)} (and .md)</div></div>`);
+    } else if (ev.type === "error") {
+      showError(ev.message);
+    }
+  }
+
+  function nextLabel(ev) {
+    const f = body.format, last = ev.round === body.rounds;
+    const after = {
+      advocate: "Critic is thinking…",
+      critic: (f === "sequential" || f === "independent" || last) ? "Judge is deliberating…"
+              : f === "moderated" ? "Judge is reviewing the exchange…" : "Advocate is thinking…",
+      judge: (f === "moderated") ? "Judge is writing a one-sentence answer…"
+             : (last ? "Saving transcript…" : "Advocate is thinking…"),
+      judge_feedback: "Advocate is thinking…",
+      judge_proposition: "Saving transcript…",
+    };
+    return after[ev.role];
+  }
+  function showError(msg) {
+    stage.insertAdjacentHTML("beforeend", `<div class="error"><b>Debate stopped.</b> ${escapeHtml(msg)}</div>`);
+  }
+});
+
+init();
+</script>
+</body>
+</html>

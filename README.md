@@ -17,6 +17,10 @@ python -m debate --format independent --rounds 2
 
 Both commands print the path of a JSON transcript under `runs/<topic>/<YYYY-MM-DD>/` (UTC date). Offline replies are deterministic placeholders for checking the experiment wiring. In both formats the judge sees both arguments, and its complete revision and reasoning become the next round's input alongside the original topic context. In the sequential format the critic sees the advocate's case. In the independent format each receives only the same starting material.
 
+## Web demo
+
+`python -m debate.web` starts a local page at http://127.0.0.1:8000. Type a claim or choose a preset topic, then pick a model and a debate structure. Turns appear as each speaker finishes. The offline mock is free. Live models need the matching key in `.env` and ask for confirmation before running. The page allows up to five rounds and saves each run under `runs/web-<claim>/` like a command-line run. The server listens only on this machine.
+
 ## Run with an API key
 
 Open the repository-root `.env` and paste keys after `OPENAI_API_KEY=` and `ANTHROPIC_API_KEY=` for the providers you use. On a fresh clone, copy `.env.example` to `.env` first. Git ignores `.env`. Live runs load it automatically, and existing process environment variables take precedence.
@@ -68,6 +72,7 @@ The [AI-belief sweep](experiments/2026-11-27_ai-belief-sweep.md) compares seven 
 | `debaters/<role>/` | Edit `system.md` and the model in `config.json` independently for each role. |
 | `topics/` | Copy the example JSON and supply a claim plus optional context, definitions, or assumptions. |
 | `debate/api.py` | Shared live request and response handling. |
+| `debate/web.py`, `debate/web.html` | Local web demo server and page. |
 | `debate/formats/` | One Python module per debate structure. |
 | `debate/__main__.py` | CLI, format registry, prompt assembly, and transcript recording. |
 | `AGENTS.md` | Orientation and verification steps for contributors. |

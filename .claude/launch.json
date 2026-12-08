@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "debate-demo",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "debate.web", "--port", "8000"],
+      "port": 8000
+    }
+  ]
+}
