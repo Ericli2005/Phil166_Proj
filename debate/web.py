@@ -115,6 +115,12 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def do_HEAD(self):
+        # Browsers and tools probe with HEAD; answer like GET without a body.
+        self.send_response(200 if self.path in ("/", "/index.html") else 404)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.end_headers()
+
     def do_GET(self):
         if self.path in ("/", "/index.html"):
             body = PAGE.read_bytes()
@@ -123,6 +129,9 @@ class Handler(BaseHTTPRequestHandler):
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
+        elif self.path == "/favicon.ico":
+            self.send_response(204)
+            self.end_headers()
         elif self.path == "/api/options":
             self.send_json(200, options())
         else:
